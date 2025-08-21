@@ -38,25 +38,25 @@ void liberar_memoria(int** matriz, int filas) {
     free(matriz);
 }
 
-void leer_matrices(FILE* archivo, int** matriz_A, int** matriz_B, int N_A, int M_A, int M_B, int Z_B) {
-    for (int i = 0; i < N_A; i++) {
-        for (int j = 0; j < M_A; j++) {
-            if (fscanf(archivo, "%d", &matriz_A[i][j]) != 1) {
-                fprintf(stderr, "Error al leer la matriz A desde el archivo.\n");
-                exit(EXIT_FAILURE);
-            }
-        }
-    }
+// void leer_matrices(FILE* archivo, int** matriz_A, int** matriz_B, int N_A, int M_A, int M_B, int Z_B) {
+//     for (int i = 0; i < N_A; i++) {
+//         for (int j = 0; j < M_A; j++) {
+//             if (fscanf(archivo, "%d", &matriz_A[i][j]) != 1) {
+//                 fprintf(stderr, "Error al leer la matriz A desde el archivo.\n");
+//                 exit(EXIT_FAILURE);
+//             }
+//         }
+//     }
 
-    for (int i = 0; i < M_B; i++) {
-        for (int j = 0; j < Z_B; j++) {
-            if (fscanf(archivo, "%d", &matriz_B[i][j]) != 1) {
-                fprintf(stderr, "Error al leer la matriz B desde el archivo.\n");
-                exit(EXIT_FAILURE);
-            }
-        }
-    }
-}
+//     for (int i = 0; i < M_B; i++) {
+//         for (int j = 0; j < Z_B; j++) {
+//             if (fscanf(archivo, "%d", &matriz_B[i][j]) != 1) {
+//                 fprintf(stderr, "Error al leer la matriz B desde el archivo.\n");
+//                 exit(EXIT_FAILURE);
+//             }
+//         }
+//     }
+// }
 
 void imprimir_matriz(int** matriz, int filas, int columnas) {
     for (int i = 0; i < filas; i++) {
@@ -197,8 +197,8 @@ int main() {
     printf("\nTiempo de ejecucion paralelo: %.6f segundos\n", tiempo_paralelo);
 
     //Mostrar resultados
-    printf("\nResultado de la multiplicación:\n");
-    imprimir_matriz(matriz_C, N_A, Z_B);
+    // printf("\nResultado de la multiplicación:\n");
+    // imprimir_matriz(matriz_C, N_A, Z_B);
 
     // Liberar memoria
     liberar_memoria(matriz_A, N_A);
